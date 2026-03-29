@@ -6,11 +6,14 @@ const Login = ({ onLogin }) => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
+    // Ensure we use the production URL for login as well
+    const AUTH_URL = process.env.REACT_APP_AUTH_URL || 'https://kiwi-ai-backend.vercel.app/api/auth';
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            console.log('Attempting login for:', email);
-            const res = await axios.post('http://localhost:5002/api/auth/login', { 
+            console.log('Attempting login for:', email, 'to:', AUTH_URL);
+            const res = await axios.post(`${AUTH_URL}/login`, { 
                 email, 
                 password,
                 deviceId: 'ADMIN_WEB_PANEL' 
@@ -18,7 +21,6 @@ const Login = ({ onLogin }) => {
             
             console.log('Login response:', res.data);
             
-            // Check the exact structure of your response (it has status: 'SUCCESS')
             if (res.data.status !== 'SUCCESS') {
                 setError(res.data.message || 'Login failed');
                 return;
@@ -26,9 +28,7 @@ const Login = ({ onLogin }) => {
 
             const user = res.data.user;
             
-            // Note: If you haven't set role = 'admin' in DB yet, this will block you.
-            // Check your authService.js login method - it must return the full user object including role.
-            if (user.role && user.role !== 'admin') {
+            if (user.role !== 'admin') {
                 setError('Access denied. You are not an admin.');
                 return;
             }

@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5002/api/admin';
+// Use environment variable if present, otherwise default to your production URL
+// Fallback to localhost ONLY if manually specified in .env
+const API_URL = process.env.REACT_APP_API_URL || 'https://kiwi-ai-backend.vercel.app/api/admin';
+
+console.log('>>> [ADMIN API] Requesting from:', API_URL);
 
 const getAuthHeaders = () => {
     const token = localStorage.getItem('adminToken');
