@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { fetchStats, fetchUsers, toggleAccess, updateSubscription } from '../api/adminApi';
 
 const AdminDashboard = () => {
@@ -9,11 +9,7 @@ const AdminDashboard = () => {
     const [filterStatus, setFilterStatus] = useState('');
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        loadData();
-    }, [search, filterPlan, filterStatus]);
-
-    const loadData = async () => {
+    const loadData = useCallback(async () => {
         try {
             const statsRes = await fetchStats();
             setStats(statsRes.data);
@@ -23,7 +19,11 @@ const AdminDashboard = () => {
         } catch (error) {
             console.error('Failed to fetch data:', error);
         }
-    };
+    }, [search, filterPlan, filterStatus]);
+
+    useEffect(() => {
+        loadData();
+    }, [loadData]);
 
     const handleToggleAccess = async (id, currentStatus) => {
         await toggleAccess(id, !currentStatus);

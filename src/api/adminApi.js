@@ -1,9 +1,6 @@
 import axios from 'axios';
 
-// In production, this should be your backend's deployed URL (e.g., https://your-backend.vercel.app/api/admin)
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5002/api/admin';
-
-console.log('>>> [ADMIN API] Connecting to:', API_URL);
+const API_URL = 'http://localhost:5002/api/admin';
 
 const getAuthHeaders = () => {
     const token = localStorage.getItem('adminToken');
